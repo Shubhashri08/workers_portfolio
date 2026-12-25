@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+PaperHarbour.html
+
+# Draft / unreferenced generated artwork
+generated_images/
+
+# Local environment & overrides
+.env
+.env.*
+!.env.example
+*.local
+PaperHarbour.html
+
+# Cloudflare and local tooling
+.wrangler/
+.dev.vars
+.dev.vars.*
+.wrangler-dry-run/
+.DS_Store
+*.log

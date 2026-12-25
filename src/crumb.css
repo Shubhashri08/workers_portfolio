@@ -1,0 +1,160 @@
+footer .crumb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: clamp(49px, 4.5vw, 70px);
+  aspect-ratio: 1;
+  z-index: 5;
+  touch-action: none;
+  user-select: none;
+  transition: none;
+  --shift: 0px;
+  --look: 0px;
+}
+.crumb svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 2px 1px #49281821);
+}
+.crumb .face {
+  transform: translateX(var(--look));
+  transition: transform 0.13s;
+}
+.crumb .eyes {
+  transform-origin: 38px 28px;
+  animation: blink 4.6s infinite;
+}
+.crumb .biscuit {
+  transform-origin: 38px 54px;
+}
+.crumb .foot {
+  transform-origin: 30px 51px;
+}
+.crumb .other {
+  transform-origin: 46px 51px;
+}
+.crumb.walking .foot {
+  animation: stride 0.86s ease-in-out infinite;
+}
+.crumb.walking .other {
+  animation-delay: -0.43s;
+}
+.crumb.walking .biscuit {
+  animation: nod 0.43s ease-in-out infinite;
+}
+.crumb .arm {
+  transform-origin: 13px 36px;
+}
+.crumb .coffee {
+  transform-origin: 64px 38px;
+}
+.crumb[data-pose="sip"] .coffee {
+  animation: sip 1.8s ease-in-out;
+}
+.crumb[data-pose="wave"] .arm {
+  animation: wave-hand 0.46s ease-in-out 4 alternate;
+}
+.crumb[data-pose="squish"] svg {
+  animation: boing 0.55s ease-out;
+}
+.crumb[data-pose="lift"] svg {
+  transform-origin: center 20%;
+  animation: dangle 0.45s ease-in-out infinite alternate;
+}
+.crumb[data-pose="sleep"] .eyes,
+.crumb[data-pose="sip"] .eyes {
+  animation: none;
+  transform: scaleY(0.24);
+}
+.crumb[data-pose="sleep"] svg {
+  animation: doze 2.6s ease-in-out infinite alternate;
+}
+.crumb [role="status"]:empty {
+  display: none;
+}
+.crumb [role="status"] {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(calc(-50% + var(--shift)));
+  width: max-content;
+  max-width: min(220px, 90vw);
+  padding: 8px 12px;
+  background: #103938;
+  color: #fff6e9;
+  font: 14px/1.35 "Avenir Next", sans-serif;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px #062e2e21;
+  pointer-events: none;
+}
+.crumb.low-bubble [role="status"] {
+  bottom: auto;
+  top: 105%;
+}
+@keyframes stride {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-19deg);
+  }
+}
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.09);
+  }
+}
+@keyframes nod {
+  50% {
+    transform: translateY(-2.5px) rotate(3deg);
+  }
+}
+@keyframes sip {
+  30%,
+  80% {
+    transform: translate(-17px, -8px) rotate(15deg);
+  }
+}
+@keyframes wave-hand {
+  from {
+    transform: rotate(85deg);
+  }
+  to {
+    transform: rotate(140deg);
+  }
+}
+@keyframes boing {
+  25% {
+    transform: scale(1.18, 0.66);
+  }
+  60% {
+    transform: scale(0.87, 1.12);
+  }
+}
+@keyframes dangle {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes doze {
+  to {
+    transform: scaleY(0.88) rotate(6deg);
+  }
+}
+@media print {
+  .crumb,
+  .crumb-toggle {
+    display: none;
+  }
+}
